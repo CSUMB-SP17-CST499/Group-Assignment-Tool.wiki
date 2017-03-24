@@ -5,6 +5,8 @@ MySQL will be used to store and retrieve data for the application. In order to m
 ### Remember to start up the mysql service
 In order for MySQL to be accessed from the command line, you need to start the service with `sudo service mysql start`. Afterwards, you may start using the `mysql` command from the terminal, but it may need root permissions.
 
+Sometimes you may get this error: `ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (111)`. It may be because the mysql service is not turned on. To turn it on you can run the command `sudo service mysql start`.
+
 ### Hosting PHPMyAdmin on a different port
 If we want to be able to run PHPMyAmdin at the same time as the Python app. We will be following most of the instructions from this [Cloud9 tutorial](https://docs.c9.io/docs/multiple-ports).
 1. Create a new configuration file in `/etc/apache2/sites-available`
