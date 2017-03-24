@@ -6,7 +6,24 @@ MySQL will be used to store and retrieve data for the application. In order to m
 In order for MySQL to be accessed from the command line, you need to start the service with `sudo service mysql start`. Afterwards, you may start using the `mysql` command from the terminal, but it may need root permissions.
 
 ### Hosting PHPMyAdmin on a different port
-If we want to be able to run PHPMyAmdin at the same time as the Python app, then we can change the port of either one. The following instructions assume the port number for PHPMyAdmin is port 8080.
+If we want to be able to run PHPMyAmdin at the same time as the Python app. We will be following most of the instructions from this [Cloud9 tutorial](https://docs.c9.io/docs/multiple-ports).
+1. Create a new configuration file in `/etc/apache2/sites-available`
+```
+sudo -i
+cd /etc/apache2/sites-available
+cp 001-cloud9.conf 002-myconfig.conf
+```
+2. Link the configuration in `/etc/apache2/sites-enabled`
+```
+cd /etc/apache2/sites-enabled
+ln -s /etc/apache2/sites-available/002-myconfig.conf
+```
+3. Edit `002-myconfig.conf` and change the port number from 8080 to 8081. Set DocumentRoot to whatever path you'd like apache to serve when your project is accessed on port 8081 (By default it will be accessed from `/phpmyadmin`)
+4. Edit `/etc/apache2/ports.conf` and add `Listen 8081` just below `Listen 8080`. Since we will be using port 8080 to run the web app, comment out the line with `Listen 8080`.
+5. Restart apache with `sudo service apache2 restart` or by restarting the runner.
+6. Access your new instance of apache at http://<workspacename>-<username>.c9.io:8081
+
+
 1. Edit /etc/apache2/ports.conf and change the number where it says `Listen 8080` to `Listen 8081`
 2. If you are using Cloud9, edit /etc/apache2/sites-available/001-cloud9.conf and change the port number where it says `<VirtualHost *:8080>` to `<VirtualHost *:8081>`.
 3. Restart apache with `sudo service apache2 restart`.
