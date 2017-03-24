@@ -43,3 +43,13 @@ pip install pymysql
 ### Documentation
 For more information on SQLAlchemy, you can visit this [documentation](http://flask.pocoo.org/docs/0.12/patterns/sqlalchemy/). PyMySQL is only being used to connect to the database, so we are not actually using the package to write code. Its online repository can be found [here](https://github.com/PyMySQL/PyMySQL).
 
+## Envirnoment Variables
+In order to prevent hardcoding confidential information, we will use environment variables to access the informationn from the Linux server. If you are using Cloud9 to develop you will need to add the environment variables in the ENV section. Saving a custom configuration will make the values persistent when using that configuration to run the project.
+
+Add these environment variables to your .bashrc in your home folder. Fill in the value for `<username>` with the username you use to access mysql and fill in `<password>` with the password you use to authenticate into the database (you can find your username in the mysql.user table). 
+```
+export DB_USER='<username>'
+export DB_USER_PASSWORD='<password>'
+export DB_NAME='group_assignment_tool'
+```
+
