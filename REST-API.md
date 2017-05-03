@@ -145,9 +145,6 @@ The resources that can be accessed or modified with the API include users, emplo
 ### `GET`  /api/group 
  - Retrieves a group by id
 
-### `GET`  /api/employee 
- - Retrieves an employee by id
-
 #### Parameters
 | **Name** | **Description** |
 | -------- | --------------- |
